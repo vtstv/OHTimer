@@ -305,4 +305,40 @@ public class ExtraAlertAndDuplicateTests
         Assert.Equal(EventPhase.Inactive, snap1306.Phase);
         Assert.Equal(TimeSpan.FromMinutes(29), snap1306.TimeRemaining);
     }
+
+    [Fact]
+    public void EventScheduler_ConfigureSchedule_PreservesBossCountdownAndExtraAlertProperties()
+    {
+        var scheduler = new EventScheduler(_loc);
+        var echo = new EventDefinition
+        {
+            Id = "dissonant-resonance",
+            Name = "S5: The Echo",
+            CycleMinutes = 60,
+            StartMinute = 15,
+            DurationMinutes = 30,
+            IsEnabled = true,
+            AlertOnEventStart = false,
+            EnableExtraAlert = true,
+            ExtraAlertMinutes = 15,
+            CountdownToBoss = true,
+            BossDurationMinutes = 30
+        };
+
+        scheduler.SetTrackedEvents(new[] { echo }, echo.Id, 0);
+        scheduler.SetActiveEvent(echo, 0);
+        scheduler.ConfigureSchedule(echo.StartMinute, echo.DurationMinutes, 2, 0, echo.StartSecond);
+
+        Assert.True(echo.EnableExtraAlert);
+        Assert.Equal(15, echo.ExtraAlertMinutes);
+        Assert.True(echo.CountdownToBoss);
+        Assert.Equal(30, echo.BossDurationMinutes);
+        Assert.False(echo.AlertOnEventStart);
+
+        var snapBossOpen = scheduler.CalculateSnapshot(
+            new DateTimeOffset(2026, 12, 4, 12, 30, 0, TimeSpan.Zero));
+        Assert.True(snapBossOpen.IsBossCountdown);
+        Assert.True(snapBossOpen.IsBossOpen);
+        Assert.Equal(TimeSpan.FromMinutes(30), snapBossOpen.TimeRemaining);
+    }
 }

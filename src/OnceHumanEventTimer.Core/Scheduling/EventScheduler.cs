@@ -106,8 +106,6 @@ public class EventScheduler : IEventScheduler
             _activeEvent.StartMinute = Math.Clamp(startMinute, 0, Math.Max(1, _activeEvent.CycleMinutes - 1));
             _activeEvent.StartSecond = Math.Clamp(startSecond, 0, 59);
             _activeEvent.DurationMinutes = Math.Clamp(durationMinutes, 1, Math.Max(1, _activeEvent.CycleMinutes));
-            _activeEvent.CountdownToBoss = false;
-            _activeEvent.EnableExtraAlert = false;
             _alertBeforeStart = Math.Max(0, alertBeforeStart);
             _alertBeforeEnd = Math.Max(0, alertBeforeEnd);
             UpdateSnapshotsLocked(DateTimeOffset.Now);

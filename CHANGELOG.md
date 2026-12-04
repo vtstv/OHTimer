@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.7.4] - 2026-12-04
+
+### Fixed
+- **Event Extra Alert & Boss Countdown Persistence Regression**: Fixed a critical regression in `EventScheduler.ConfigureSchedule` (called during app startup and **Save & Apply**) that cleared `CountdownToBoss` and `EnableExtraAlert` on the active event right before persisting `settings.json`, causing boss portal settings not to save and reverting the HUD countdown back to the base event start.
+
+---
+
 ## [1.7.3] - 2026-12-04
 
 ### Changed

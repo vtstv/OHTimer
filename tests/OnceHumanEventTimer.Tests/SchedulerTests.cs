@@ -17,6 +17,13 @@ public class SchedulerTests
         var loc = new LocalizationService();
         _scheduler = new EventScheduler(loc);
         _scheduler.SetTimeOffset(0);
+        _scheduler.SetActiveEvent(new EventDefinition
+        {
+            Id = "scheduler-test",
+            Name = "Scheduler Test",
+            CycleMinutes = 60,
+            IsEnabled = true
+        });
         _scheduler.ConfigureSchedule(
             startMinute: 22,
             durationMinutes: 30,
