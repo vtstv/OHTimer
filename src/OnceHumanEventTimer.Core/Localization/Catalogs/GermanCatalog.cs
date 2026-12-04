@@ -90,6 +90,7 @@ internal static partial class GermanCatalog
         ["Settings_EnableExtraAlert"] = "Zusatzwarnung während des Events (z. B. Boss-Portal)",
         ["Settings_ExtraAlertMinutes"] = "Zeitpunkt (Minuten nach Start):",
         ["Settings_CountdownToBoss"] = "Timer nur bis zum Boss-Portal (statt Event-Start)",
+        ["Settings_BossDurationMinutes"] = "Boss-Portal-Dauer (Min., 0 = Event-Ende):",
 
         ["Event_GravityAbyss_Name"] = "Gravity Abyss",
         ["Event_GravityAbyss_Desc"] = "Stündliches Event mit Niedriggravitations-Gezeiten und Sternenstaub-Kristallen.",
@@ -116,7 +117,7 @@ internal static partial class GermanCatalog
         ["Event_AberrantProgeny_Name"] = "Abartige Nachbrut (Sporenflut)",
         ["Event_AberrantProgeny_Desc"] = "Sporenflut-Invasionswelle zur Verteidigung gegen abartige Schwarmmonster.",
         ["Event_DissonantResonance_Name"] = "S5: Das Echo",
-        ["Event_DissonantResonance_Desc"] = "Saison 5: Dissonante Resonanz. Das Boss-Portal zu 'The Echo War' öffnet 15 Minuten nach Beginn der Vision.",
+        ["Event_DissonantResonance_Desc"] = "Saison 5: Dissonante Resonanz. Das Boss-Portal zu 'The Echo War' öffnet 15 Minuten nach Beginn der Vision für 30 Minuten.",
         ["Event_CrateLootReset_Name"] = "Kisten-Loot-Reset (4 Stunden)",
         ["Event_CrateLootReset_Desc"] = "Globaler 4-Stunden-Aktualisierungszyklus für hochstufige mystische Kisten und Festungsbeute.",
         ["Event_CustomWheel_Name"] = "Benutzerdefiniertes Rad-Event",

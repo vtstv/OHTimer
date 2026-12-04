@@ -88,12 +88,13 @@ public class MultiTimerTests
         Assert.Equal("S5: The Echo", resonance.Name);
         Assert.Equal(60, resonance.CycleMinutes);
         Assert.Equal(15, resonance.StartMinute);
-        Assert.Equal(30, resonance.DurationMinutes);
+        Assert.Equal(45, resonance.DurationMinutes);
         Assert.Equal("#D946EF", resonance.ColorHex);
         Assert.True(resonance.IsEnabled);
         Assert.False(resonance.AlertOnEventStart);
         Assert.True(resonance.EnableExtraAlert);
         Assert.Equal(15, resonance.ExtraAlertMinutes);
+        Assert.Equal(30, resonance.BossDurationMinutes);
 
         var crateReset = presets.Single(e => e.Id == "crate-loot-reset");
         Assert.Equal("Crate Loot Reset (4-Hour)", crateReset.Name);

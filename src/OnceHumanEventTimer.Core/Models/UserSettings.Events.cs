@@ -112,25 +112,30 @@ public partial class UserSettings
             wasMigrated = true;
         }
 
-        // Migrate provisional dissonant-resonance preset to S5: The Echo
+        // Migrate provisional or pre-3.2.2 dissonant-resonance preset to S5: The Echo (30m boss window)
         var existingEcho = Events.FirstOrDefault(e => e.Id == "dissonant-resonance");
         if (existingEcho != null)
         {
-            if (existingEcho.Name == "Dissonant Resonance" || existingEcho.Name == "Visional Wheel: The Echo" || existingEcho.StartMinute != 15 || existingEcho.StartSecond != 0)
+            if (existingEcho.Name == "Dissonant Resonance" ||
+                existingEcho.Name == "Visional Wheel: The Echo" ||
+                existingEcho.StartMinute != 15 ||
+                existingEcho.StartSecond != 0 ||
+                (existingEcho.DurationMinutes == 30 && existingEcho.BossDurationMinutes == 0))
             {
                 bool preserveCountdownToBoss = existingEcho.Name != "Dissonant Resonance" && existingEcho.CountdownToBoss;
                 existingEcho.Name = "S5: The Echo";
                 existingEcho.CycleMinutes = 60;
                 existingEcho.StartMinute = 15;
                 existingEcho.StartSecond = 0;
-                existingEcho.DurationMinutes = 30;
+                existingEcho.DurationMinutes = 45;
                 existingEcho.ColorHex = "#D946EF";
                 existingEcho.SoundPreset = SoundPreset.EmergencySiren;
                 existingEcho.AlertOnEventStart = false;
                 existingEcho.EnableExtraAlert = true;
                 existingEcho.ExtraAlertMinutes = 15;
                 existingEcho.CountdownToBoss = preserveCountdownToBoss;
-                existingEcho.Description = "Season 5: Dissonant Resonance. Hourly schedule starting at XX:15:00. The Echo War boss portal opens at XX:30:00.";
+                existingEcho.BossDurationMinutes = 30;
+                existingEcho.Description = "Season 5: Dissonant Resonance. Hourly schedule starting at XX:15:00. The Echo War boss portal opens at XX:30:00 and remains open for 30 minutes.";
                 wasMigrated = true;
             }
         }

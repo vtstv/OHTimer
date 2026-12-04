@@ -25,7 +25,7 @@ internal static partial class GermanCatalog
         dict["Onboarding_Step2_Tip"] = "Nutzen Sie 🔝, ▲, ▼ in den Einstellungen zum Umsortieren oder klicken Sie auf ⧉ Duplizieren für Varianten.";
         dict["Onboarding_Step3_Title"] = "Saison 5: Das Echo & Boss-Portal";
         dict["Onboarding_Step3_Subtitle"] = "Stündlich ab XX:15:00 mit Boss-Portal-Alarm nach 15 Minuten";
-        dict["Onboarding_Step3_Desc"] = "Das Echo-Event startet stündlich um XX:15:00. Exakt 15 Minuten nach Beginn (XX:30:00) öffnet sich das 4-Spieler-Portal zu 'The Echo War'!\nAktivieren Sie 'Nur Countdown zum Boss-Portal', um direkt die Zeit bis zum Boss zu sehen — mit Sirenen-Alarm in Minute 15.";
+        dict["Onboarding_Step3_Desc"] = "Das Echo-Event startet stündlich um XX:15:00. Exakt 15 Minuten nach Beginn (XX:30:00) öffnet sich das 4-Spieler-Portal zu 'The Echo War' für 30 Minuten!\nAktivieren Sie 'Nur Countdown zum Boss-Portal', um direkt die Zeit bis zum Boss zu sehen — mit Sirenen-Alarm in Minute 15.";
         dict["Onboarding_Step3_Tip"] = "Der Start-Gong kann stummgeschaltet werden, sodass nur der Boss-Alarm auf Minute 15 ertönt.";
         dict["Onboarding_Step4_Title"] = "Null-Drift-Uhr-Kalibrierung";
         dict["Onboarding_Step4_Subtitle"] = "Perfekte Synchronisation mit dem Once Human Server";

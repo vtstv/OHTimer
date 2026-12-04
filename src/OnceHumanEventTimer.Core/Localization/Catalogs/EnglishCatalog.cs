@@ -90,6 +90,7 @@ internal static partial class EnglishCatalog
         ["Settings_EnableExtraAlert"] = "Mid-event extra alert (e.g. Boss Portal)",
         ["Settings_ExtraAlertMinutes"] = "Alert timing (minutes after start):",
         ["Settings_CountdownToBoss"] = "Countdown to Boss Portal only (instead of event start)",
+        ["Settings_BossDurationMinutes"] = "Boss portal duration (minutes, 0 = event end):",
 
         ["Event_GravityAbyss_Name"] = "Gravity Abyss",
         ["Event_GravityAbyss_Desc"] = "Once Human hourly event with low-gravity tide and Stardust Crystals.",
@@ -116,7 +117,7 @@ internal static partial class EnglishCatalog
         ["Event_AberrantProgeny_Name"] = "Aberrant Progeny (Spore Tide)",
         ["Event_AberrantProgeny_Desc"] = "Spore Tide invasion wave defending against aberrant hive monsters.",
         ["Event_DissonantResonance_Name"] = "S5: The Echo",
-        ["Event_DissonantResonance_Desc"] = "Season 5: Dissonant Resonance. The Echo War boss portal opens 15 minutes after the Vision begins.",
+        ["Event_DissonantResonance_Desc"] = "Season 5: Dissonant Resonance. The Echo War boss portal opens 15 minutes after the Vision begins and stays open for 30 minutes.",
         ["Event_CrateLootReset_Name"] = "Crate Loot Reset (4-Hour)",
         ["Event_CrateLootReset_Desc"] = "4-hour global refresh cycle for high-tier mystical crates and stronghold loot.",
         ["Event_CustomWheel_Name"] = "Custom Wheel Event",

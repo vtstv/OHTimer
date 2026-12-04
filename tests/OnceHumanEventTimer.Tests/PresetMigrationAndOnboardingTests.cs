@@ -23,11 +23,12 @@ public class PresetMigrationAndOnboardingTests
         Assert.Equal(60, presets[0].CycleMinutes);
         Assert.Equal(15, presets[0].StartMinute);
         Assert.Equal(0, presets[0].StartSecond);
-        Assert.Equal(30, presets[0].DurationMinutes);
+        Assert.Equal(45, presets[0].DurationMinutes);
         Assert.Equal("#D946EF", presets[0].ColorHex);
         Assert.True(presets[0].IsEnabled);
         Assert.True(presets[0].EnableExtraAlert);
         Assert.Equal(15, presets[0].ExtraAlertMinutes);
+        Assert.Equal(30, presets[0].BossDurationMinutes);
 
         // Index 1: Cargo Scramble (Sproutlet Truck)
         Assert.Equal("cargo-scramble", presets[1].Id);

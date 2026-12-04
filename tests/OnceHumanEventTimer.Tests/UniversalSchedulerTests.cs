@@ -33,7 +33,8 @@ public class UniversalSchedulerTests
         Assert.Equal(60, active.CycleMinutes);
         Assert.Equal(15, active.StartMinute);
         Assert.Equal(0, active.StartSecond);
-        Assert.Equal(30, active.DurationMinutes);
+        Assert.Equal(45, active.DurationMinutes);
+        Assert.Equal(30, active.BossDurationMinutes);
         Assert.Equal(0, active.TimeOffsetSeconds);
         Assert.Equal("#D946EF", active.ColorHex);
         Assert.True(active.IsEnabled);

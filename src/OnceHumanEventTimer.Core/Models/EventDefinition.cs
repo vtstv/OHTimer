@@ -106,6 +106,12 @@ public class EventDefinition
     public bool CountdownToBoss { get; set; } = false;
 
     /// <summary>
+    /// Optional duration in minutes for the boss portal window when CountdownToBoss is enabled.
+    /// When 0 or less, the boss window closes at the end of the main event duration.
+    /// </summary>
+    public int BossDurationMinutes { get; set; } = 0;
+
+    /// <summary>
     /// Creates an exact clone of the event definition.
     /// </summary>
     public EventDefinition Clone()
@@ -130,7 +136,8 @@ public class EventDefinition
             AlertOnEventStart = AlertOnEventStart,
             EnableExtraAlert = EnableExtraAlert,
             ExtraAlertMinutes = ExtraAlertMinutes,
-            CountdownToBoss = CountdownToBoss
+            CountdownToBoss = CountdownToBoss,
+            BossDurationMinutes = BossDurationMinutes
         };
     }
 }

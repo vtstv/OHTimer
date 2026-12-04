@@ -99,6 +99,7 @@ public class ExtraAlertAndDuplicateTests
             AlertOnEventStart = false,
             EnableExtraAlert = true,
             ExtraAlertMinutes = 15,
+            BossDurationMinutes = 30,
             ColorHex = "#D946EF"
         };
 
@@ -109,6 +110,7 @@ public class ExtraAlertAndDuplicateTests
         Assert.False(clone.AlertOnEventStart);
         Assert.True(clone.EnableExtraAlert);
         Assert.Equal(15, clone.ExtraAlertMinutes);
+        Assert.Equal(30, clone.BossDurationMinutes);
         Assert.Equal("#D946EF", clone.ColorHex);
     }
 
@@ -225,5 +227,82 @@ public class ExtraAlertAndDuplicateTests
 
         var abyss = settings.Events.Single(e => e.Id == "gravity-abyss");
         Assert.False(abyss.IsEnabled);
+    }
+
+    [Fact]
+    public void CountdownToBoss_WithBossDurationMinutes30_TracksFull30MinuteWindowAcrossHourRollover()
+    {
+        // Simulates S5 post-Dec 2 patch: Vision starts at XX:15, Boss opens +15m at XX:30 and stays open 30m until XX:00
+        var eventDef = new EventDefinition
+        {
+            Id = "dissonant-resonance",
+            Name = "S5: The Echo",
+            CycleMinutes = 60,
+            StartMinute = 15,
+            DurationMinutes = 30, // even if main event duration is still 30m
+            EnableExtraAlert = true,
+            ExtraAlertMinutes = 15,
+            BossDurationMinutes = 30,
+            CountdownToBoss = true
+        };
+
+        // 12:30 -> Boss opens, 30m remaining until 13:00
+        var snap1230 = EventTimeCalculator.CalculateSnapshot(
+            new DateTimeOffset(2026, 12, 4, 12, 30, 0, TimeSpan.Zero), eventDef);
+        Assert.True(snap1230.IsBossCountdown);
+        Assert.True(snap1230.IsBossOpen);
+        Assert.Equal(EventPhase.Active, snap1230.Phase);
+        Assert.Equal(TimeSpan.FromMinutes(30), snap1230.TimeRemaining);
+
+        // 12:45 -> Boss is STILL open with 15m remaining
+        var snap1245 = EventTimeCalculator.CalculateSnapshot(
+            new DateTimeOffset(2026, 12, 4, 12, 45, 0, TimeSpan.Zero), eventDef);
+        Assert.True(snap1245.IsBossOpen);
+        Assert.Equal(EventPhase.Active, snap1245.Phase);
+        Assert.Equal(TimeSpan.FromMinutes(15), snap1245.TimeRemaining);
+
+        // 12:58 -> Boss ending soon (2m remaining)
+        var snap1258 = EventTimeCalculator.CalculateSnapshot(
+            new DateTimeOffset(2026, 12, 4, 12, 58, 0, TimeSpan.Zero), eventDef);
+        Assert.True(snap1258.IsBossOpen);
+        Assert.Equal(EventPhase.EndingSoon, snap1258.Phase);
+        Assert.Equal(TimeSpan.FromMinutes(2), snap1258.TimeRemaining);
+
+        // 13:00 -> Boss closed, 30m countdown until next boss at 13:30
+        var snap1300 = EventTimeCalculator.CalculateSnapshot(
+            new DateTimeOffset(2026, 12, 4, 13, 0, 0, TimeSpan.Zero), eventDef);
+        Assert.False(snap1300.IsBossOpen);
+        Assert.Equal(EventPhase.Inactive, snap1300.Phase);
+        Assert.Equal(TimeSpan.FromMinutes(30), snap1300.TimeRemaining);
+    }
+
+    [Fact]
+    public void CountdownToBoss_WithBossDurationWrappingCycleAnchor_RemainsOpenPastTopOfHour()
+    {
+        // Cycle starts at XX:20, Boss opens at XX:35 and stays open 30m until (X+1):05
+        var eventDef = new EventDefinition
+        {
+            Id = "wrap-test",
+            Name = "Boss Wrap",
+            CycleMinutes = 60,
+            StartMinute = 20,
+            DurationMinutes = 30,
+            EnableExtraAlert = true,
+            ExtraAlertMinutes = 15,
+            BossDurationMinutes = 30,
+            CountdownToBoss = true
+        };
+
+        var snap1302 = EventTimeCalculator.CalculateSnapshot(
+            new DateTimeOffset(2026, 12, 4, 13, 2, 0, TimeSpan.Zero), eventDef);
+        Assert.True(snap1302.IsBossOpen);
+        Assert.Equal(EventPhase.EndingSoon, snap1302.Phase);
+        Assert.Equal(TimeSpan.FromMinutes(3), snap1302.TimeRemaining);
+
+        var snap1306 = EventTimeCalculator.CalculateSnapshot(
+            new DateTimeOffset(2026, 12, 4, 13, 6, 0, TimeSpan.Zero), eventDef);
+        Assert.False(snap1306.IsBossOpen);
+        Assert.Equal(EventPhase.Inactive, snap1306.Phase);
+        Assert.Equal(TimeSpan.FromMinutes(29), snap1306.TimeRemaining);
     }
 }

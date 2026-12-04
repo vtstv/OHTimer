@@ -455,27 +455,42 @@
                                                       FontSize="11"
                                                       Foreground="{StaticResource TextPrimaryBrush}"
                                                       Cursor="Hand" />
-                                            <Grid Margin="22,6,0,0" Visibility="{Binding SelectedEventEnableExtraAlert, Converter={StaticResource BoolToVis}}">
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="*" />
-                                                    <ColumnDefinition Width="65" />
-                                                </Grid.ColumnDefinitions>
-                                                <TextBlock Text="{loc:Loc Settings_ExtraAlertMinutes}"
-                                                           VerticalAlignment="Center"
-                                                           Foreground="{StaticResource TextSecondaryBrush}"
-                                                           FontSize="10" />
-                                                <TextBox Grid.Column="1"
-                                                         Text="{Binding SelectedEventExtraAlertMinutes, UpdateSourceTrigger=PropertyChanged}"
-                                                         HorizontalContentAlignment="Center"
-                                                         FontSize="11" />
-                                            </Grid>
-                                            <CheckBox IsChecked="{Binding SelectedEventCountdownToBoss, UpdateSourceTrigger=PropertyChanged}"
-                                                      Content="{loc:Loc Settings_CountdownToBoss}"
-                                                      FontSize="11"
-                                                      Foreground="{StaticResource TextPrimaryBrush}"
-                                                      Cursor="Hand"
-                                                      Margin="22,6,0,0"
-                                                      Visibility="{Binding SelectedEventEnableExtraAlert, Converter={StaticResource BoolToVis}}" />
+                                            <StackPanel Visibility="{Binding SelectedEventEnableExtraAlert, Converter={StaticResource BoolToVis}}">
+                                                <Grid Margin="22,6,0,0">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="65" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{loc:Loc Settings_ExtraAlertMinutes}"
+                                                               VerticalAlignment="Center"
+                                                               Foreground="{StaticResource TextSecondaryBrush}"
+                                                               FontSize="10" />
+                                                    <TextBox Grid.Column="1"
+                                                             Text="{Binding SelectedEventExtraAlertMinutes, UpdateSourceTrigger=PropertyChanged}"
+                                                             HorizontalContentAlignment="Center"
+                                                             FontSize="11" />
+                                                </Grid>
+                                                <CheckBox IsChecked="{Binding SelectedEventCountdownToBoss, UpdateSourceTrigger=PropertyChanged}"
+                                                          Content="{loc:Loc Settings_CountdownToBoss}"
+                                                          FontSize="11"
+                                                          Foreground="{StaticResource TextPrimaryBrush}"
+                                                          Cursor="Hand"
+                                                          Margin="22,6,0,0" />
+                                                <Grid Margin="44,6,0,0" Visibility="{Binding SelectedEventCountdownToBoss, Converter={StaticResource BoolToVis}}">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="65" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{loc:Loc Settings_BossDurationMinutes}"
+                                                               VerticalAlignment="Center"
+                                                               Foreground="{StaticResource TextSecondaryBrush}"
+                                                               FontSize="10" />
+                                                    <TextBox Grid.Column="1"
+                                                             Text="{Binding SelectedEventBossDurationMinutes, UpdateSourceTrigger=PropertyChanged}"
+                                                             HorizontalContentAlignment="Center"
+                                                             FontSize="11" />
+                                                </Grid>
+                                            </StackPanel>
                                         </StackPanel>
                                     </Border>
 

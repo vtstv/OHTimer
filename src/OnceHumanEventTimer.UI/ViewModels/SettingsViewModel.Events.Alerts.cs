@@ -40,7 +40,10 @@ public partial class SettingsViewModel
         {
             if (SelectedEvent != null && SelectedEvent.ExtraAlertMinutes != value)
             {
-                SelectedEvent.ExtraAlertMinutes = Math.Clamp(value, 1, Math.Max(1, SelectedEvent.DurationMinutes));
+                int maxOffset = SelectedEvent.BossDurationMinutes > 0
+                    ? Math.Max(1, SelectedEvent.CycleMinutes - 1)
+                    : Math.Max(1, SelectedEvent.DurationMinutes);
+                SelectedEvent.ExtraAlertMinutes = Math.Clamp(value, 1, maxOffset);
                 OnPropertyChanged();
             }
         }
@@ -59,11 +62,25 @@ public partial class SettingsViewModel
         }
     }
 
+    public int SelectedEventBossDurationMinutes
+    {
+        get => SelectedEvent?.BossDurationMinutes ?? 0;
+        set
+        {
+            if (SelectedEvent != null && SelectedEvent.BossDurationMinutes != value)
+            {
+                SelectedEvent.BossDurationMinutes = Math.Clamp(value, 0, Math.Max(1, SelectedEvent.CycleMinutes));
+                OnPropertyChanged();
+            }
+        }
+    }
+
     private void NotifyEventAlertProperties()
     {
         OnPropertyChanged(nameof(SelectedEventAlertOnStart));
         OnPropertyChanged(nameof(SelectedEventEnableExtraAlert));
         OnPropertyChanged(nameof(SelectedEventExtraAlertMinutes));
         OnPropertyChanged(nameof(SelectedEventCountdownToBoss));
+        OnPropertyChanged(nameof(SelectedEventBossDurationMinutes));
     }
 }

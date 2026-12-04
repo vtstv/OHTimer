@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.7.2] - 2026-12-04
+
+### Added
+- **Independent Boss Portal Duration (`BossDurationMinutes`)**: Added an optional boss portal duration setting in Event Settings (`Countdown to Boss Portal only`), allowing the boss portal phase to run for its own configured duration (e.g., 30 minutes) independently of the main event duration and safely wrap across hour rollovers.
+
+### Changed
+- **S5: The Echo (Patch 3.2.2 Schedule Update)**: Updated the built-in `S5: The Echo` preset, automatic preset migration, and onboarding documentation for Once Human Version 3.2.2 (Dec 2 PT / Dec 3 CN), extending *The Echo War* boss availability window from 15 minutes to **30 minutes** (`XX:30:00`–`XX:00:00`, `DurationMinutes = 45`, `BossDurationMinutes = 30`).
+
+---
+
 ## [1.7.1] - 2026-11-20
 
 ### Added

@@ -25,7 +25,7 @@ internal static partial class EnglishCatalog
         dict["Onboarding_Step2_Tip"] = "Use the 🔝, ▲, ▼ buttons in Settings to reorder presets, or click ⧉ Duplicate to create custom variants.";
         dict["Onboarding_Step3_Title"] = "Season 5: The Echo & Boss Portal";
         dict["Onboarding_Step3_Subtitle"] = "Hourly cycle at XX:15:00 with 15-minute boss portal alert";
-        dict["Onboarding_Step3_Desc"] = "The Echo event descends hourly at XX:15:00. Exactly 15 minutes after start (XX:30:00), the 4-player 'Echo War' boss dungeon portal opens!\nTurn on 'Countdown to Boss Portal only' in event settings to track time directly until the boss opens, with a dedicated Emergency Siren alert at the 15th minute.";
+        dict["Onboarding_Step3_Desc"] = "The Echo event descends hourly at XX:15:00. Exactly 15 minutes after start (XX:30:00), the 4-player 'Echo War' boss dungeon portal opens for 30 minutes!\nTurn on 'Countdown to Boss Portal only' in event settings to track time directly until the boss opens, with a dedicated Emergency Siren alert at the 15th minute.";
         dict["Onboarding_Step3_Tip"] = "You can silence the event start chime and only receive the boss portal alert on the 15th minute.";
         dict["Onboarding_Step4_Title"] = "Zero-Drift Clock Calibration";
         dict["Onboarding_Step4_Subtitle"] = "Perfect synchronization with your Once Human server";

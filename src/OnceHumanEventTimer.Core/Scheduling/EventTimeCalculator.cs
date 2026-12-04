@@ -56,13 +56,35 @@ public static class EventTimeCalculator
 
         if (isBossMode)
         {
-            var bossStart = cycleStart.AddMinutes(eventDefinition.ExtraAlertMinutes);
-            var bossEnd = cycleEnd;
+            int bossWindowMinutes = eventDefinition.BossDurationMinutes > 0
+                ? Math.Clamp(eventDefinition.BossDurationMinutes, 1, cycleMinutes)
+                : 0;
 
-            if (effectiveTime < bossStart)
+            var bossStart = cycleStart.AddMinutes(eventDefinition.ExtraAlertMinutes);
+            var bossEnd = bossWindowMinutes > 0
+                ? bossStart.AddMinutes(bossWindowMinutes)
+                : cycleEnd;
+
+            var prevCycleAnchor = cycleAnchor - cycleDuration;
+            var prevCycleStart = prevCycleAnchor.AddMinutes(startMinute).AddSeconds(startSecond);
+            var prevBossStart = prevCycleStart.AddMinutes(eventDefinition.ExtraAlertMinutes);
+            var prevBossEnd = bossWindowMinutes > 0
+                ? prevBossStart.AddMinutes(bossWindowMinutes)
+                : prevCycleStart.AddMinutes(durationMinutes);
+
+            if (effectiveTime < prevBossEnd)
             {
-                var prevCycleAnchor = cycleAnchor - cycleDuration;
-                var prevBossEnd = prevCycleAnchor.AddMinutes(startMinute).AddSeconds(startSecond).AddMinutes(durationMinutes);
+                totalPhaseDuration = prevBossEnd - prevBossStart;
+                timeRemaining = prevBossEnd - effectiveTime;
+                nextStart = prevBossStart;
+                nextEnd = prevBossEnd;
+
+                bool isEndingSoon = timeRemaining <= TimeSpan.FromMinutes(alertBeforeEnd);
+                phase = isEndingSoon ? EventPhase.EndingSoon : EventPhase.Active;
+                isBossOpen = true;
+            }
+            else if (effectiveTime < bossStart)
+            {
                 totalPhaseDuration = bossStart - prevBossEnd;
                 timeRemaining = bossStart - effectiveTime;
                 nextStart = bossStart;
@@ -88,7 +110,9 @@ public static class EventTimeCalculator
                 var nextCycleAnchor = cycleAnchor + cycleDuration;
                 var nextCycleStart = nextCycleAnchor.AddMinutes(startMinute).AddSeconds(startSecond);
                 var nextBossStart = nextCycleStart.AddMinutes(eventDefinition.ExtraAlertMinutes);
-                var nextBossEnd = nextCycleStart.AddMinutes(durationMinutes);
+                var nextBossEnd = bossWindowMinutes > 0
+                    ? nextBossStart.AddMinutes(bossWindowMinutes)
+                    : nextCycleStart.AddMinutes(durationMinutes);
 
                 totalPhaseDuration = nextBossStart - bossEnd;
                 timeRemaining = nextBossStart - effectiveTime;

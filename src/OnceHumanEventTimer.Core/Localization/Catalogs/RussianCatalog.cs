@@ -90,6 +90,7 @@ internal static partial class RussianCatalog
         ["Settings_EnableExtraAlert"] = "Доп. оповещение во время события (напр. портал босса)",
         ["Settings_ExtraAlertMinutes"] = "Время оповещения (минут после старта):",
         ["Settings_CountdownToBoss"] = "Показывать таймер только до босса (вместо старта события)",
+        ["Settings_BossDurationMinutes"] = "Длительность босса (мин, 0 = до конца ивента):",
 
         ["Event_GravityAbyss_Name"] = "Gravity Abyss",
         ["Event_GravityAbyss_Desc"] = "Ежечасное событие с зоной низкой гравитации и сбором кристаллов Звездной пыли.",
@@ -116,7 +117,7 @@ internal static partial class RussianCatalog
         ["Event_AberrantProgeny_Name"] = "Порождения аберраций (Прилив спор)",
         ["Event_AberrantProgeny_Desc"] = "Волна вторжения «Прилив спор» с обороной от монстров аберрантного улья.",
         ["Event_DissonantResonance_Name"] = "S5: Эхо",
-        ["Event_DissonantResonance_Desc"] = "Сезон 5: Диссонансный резонанс. Портал босса The Echo War открывается через 15 минут после начала Видения.",
+        ["Event_DissonantResonance_Desc"] = "Сезон 5: Диссонансный резонанс. Портал босса The Echo War открывается через 15 минут после начала Видения и открыт 30 минут.",
         ["Event_CrateLootReset_Name"] = "Сброс лута в ящиках (4 часа)",
         ["Event_CrateLootReset_Desc"] = "4-часовой глобальный цикл обновления лута в мистических ящиках и опорных пунктах.",
         ["Event_CustomWheel_Name"] = "Пользовательское событие",
