@@ -21,7 +21,7 @@ public partial class UserSettings
     /// <summary>
     /// Background opacity of the HUD overlay (0.2 to 1.0).
     /// </summary>
-    public double Opacity { get; set; } = 0.92;
+    public double Opacity { get; set; } = 0.6;
 
     /// <summary>
     /// HUD UI Scale factor (0.7 to 2.0).
@@ -31,12 +31,12 @@ public partial class UserSettings
     /// <summary>
     /// When true, mouse clicks pass through the overlay to the game underneath.
     /// </summary>
-    public bool IsClickThrough { get; set; } = false;
+    public bool IsClickThrough { get; set; } = true;
 
     /// <summary>
     /// When true, the overlay position is locked and cannot be dragged.
     /// </summary>
-    public bool IsLocked { get; set; } = false;
+    public bool IsLocked { get; set; } = true;
 
     /// <summary>
     /// When true, overlay stays above all other windows.
@@ -46,32 +46,32 @@ public partial class UserSettings
     /// <summary>
     /// When true, compact HUD view is rendered (smaller footprint).
     /// </summary>
-    public bool CompactMode { get; set; } = false;
+    public bool CompactMode { get; set; } = true;
 
     /// <summary>
     /// When true, renders an outer glow/border around the overlay card.
     /// </summary>
-    public bool ShowBorder { get; set; } = true;
+    public bool ShowBorder { get; set; } = false;
 
     /// <summary>
     /// When true, renders the card background brush. When false, the card background is completely transparent.
     /// </summary>
-    public bool ShowBackground { get; set; } = true;
+    public bool ShowBackground { get; set; } = false;
 
     /// <summary>
     /// When true, renders circular progress indicator ring for active/waiting events.
     /// </summary>
-    public bool ShowProgressRing { get; set; } = true;
+    public bool ShowProgressRing { get; set; } = false;
 
     /// <summary>
     /// When true, displays footer next event time and details.
     /// </summary>
-    public bool ShowNextEventTime { get; set; } = true;
+    public bool ShowNextEventTime { get; set; } = false;
 
     /// <summary>
     /// When true, renders top header bar and quick control buttons on the Mini-HUD. When false, provides ultra-minimalist view.
     /// </summary>
-    public bool ShowMiniControls { get; set; } = true;
+    public bool ShowMiniControls { get; set; } = false;
 
     /// <summary>
     /// Master volume for sound notifications (0.0 to 1.0).
@@ -119,9 +119,9 @@ public partial class UserSettings
     public int AlertMinutesBefore { get; set; } = 2;
 
     /// <summary>
-    /// Minutes before event end to trigger warning (default: 3).
+    /// Minutes before event end to trigger warning (default: 0, disabled).
     /// </summary>
-    public int AlertMinutesBeforeEnd { get; set; } = 3;
+    public int AlertMinutesBeforeEnd { get; set; } = 0;
 
     /// <summary>
     /// Whether sound alerts are played.
@@ -131,7 +131,7 @@ public partial class UserSettings
     /// <summary>
     /// Whether Windows toast notifications are shown.
     /// </summary>
-    public bool ShowToastAlert { get; set; } = true;
+    public bool ShowToastAlert { get; set; } = false;
 
     /// <summary>
     /// Play chime sound when event actually starts.
@@ -141,7 +141,7 @@ public partial class UserSettings
     /// <summary>
     /// Default procedural sound preset for alerts.
     /// </summary>
-    public SoundPreset AlertSoundPreset { get; set; } = SoundPreset.CosmicPulse;
+    public SoundPreset AlertSoundPreset { get; set; } = SoundPreset.CelestialBell;
 
     /// <summary>
     /// Optional path to custom sound file (.wav).

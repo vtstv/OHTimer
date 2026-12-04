@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.7.3] - 2026-12-04
+
+### Changed
+- **Minimalist Default Overlay Layout**: Out-of-the-box HUD defaults are now tuned for a clean, unobtrusive gaming experience (`CompactMode = true`, `Opacity = 0.6`, `IsClickThrough = true`, `IsLocked = true`, `ShowBorder = false`, `ShowBackground = false`, `ShowProgressRing = false`, `ShowNextEventTime = false`, `ShowMiniControls = false`).
+- **Streamlined Alert Defaults**: Disabled intrusive OS toast popups (`ShowToastAlert = false`) and pre-end warnings (`AlertMinutesBeforeEnd = 0`) by default, using `CelestialBell` as the default chime.
+- **S5: The Echo Boss-First Default**: Enabled `CountdownToBoss = true` by default on `S5: The Echo` alongside `DurationMinutes = 30`, `ExtraAlertMinutes = 15`, and `BossDurationMinutes = 30`, tracking the Boss Portal opening and full 30-minute boss window directly out of the box.
+
+---
+
 ## [1.7.2] - 2026-12-04
 
 ### Added

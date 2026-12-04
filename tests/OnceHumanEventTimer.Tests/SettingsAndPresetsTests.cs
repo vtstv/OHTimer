@@ -18,12 +18,16 @@ public class SettingsAndPresetsTests
     {
         var settings = new UserSettings();
 
-        Assert.True(settings.ShowMiniControls);
-        Assert.Equal(SoundPreset.CosmicPulse, settings.AlertSoundPreset);
-        Assert.True(settings.ShowBorder);
-        Assert.True(settings.ShowBackground);
-        Assert.False(settings.IsLocked);
-        Assert.False(settings.IsClickThrough);
+        Assert.False(settings.ShowMiniControls);
+        Assert.True(settings.CompactMode);
+        Assert.Equal(SoundPreset.CelestialBell, settings.AlertSoundPreset);
+        Assert.False(settings.ShowBorder);
+        Assert.False(settings.ShowBackground);
+        Assert.False(settings.ShowToastAlert);
+        Assert.Equal(0, settings.AlertMinutesBeforeEnd);
+        Assert.True(settings.IsLocked);
+        Assert.True(settings.IsClickThrough);
+        Assert.Equal(0.6, settings.Opacity);
     }
 
     [Fact]

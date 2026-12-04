@@ -122,18 +122,19 @@ public partial class UserSettings
                 existingEcho.StartSecond != 0 ||
                 (existingEcho.DurationMinutes == 30 && existingEcho.BossDurationMinutes == 0))
             {
-                bool preserveCountdownToBoss = existingEcho.Name != "Dissonant Resonance" && existingEcho.CountdownToBoss;
+                bool wasDissonantResonance = existingEcho.Name == "Dissonant Resonance";
+                bool preserveCountdownToBoss = !wasDissonantResonance && existingEcho.CountdownToBoss;
                 existingEcho.Name = "S5: The Echo";
                 existingEcho.CycleMinutes = 60;
                 existingEcho.StartMinute = 15;
                 existingEcho.StartSecond = 0;
-                existingEcho.DurationMinutes = 45;
+                existingEcho.DurationMinutes = 30;
                 existingEcho.ColorHex = "#D946EF";
                 existingEcho.SoundPreset = SoundPreset.EmergencySiren;
                 existingEcho.AlertOnEventStart = false;
                 existingEcho.EnableExtraAlert = true;
                 existingEcho.ExtraAlertMinutes = 15;
-                existingEcho.CountdownToBoss = preserveCountdownToBoss;
+                existingEcho.CountdownToBoss = wasDissonantResonance || preserveCountdownToBoss;
                 existingEcho.BossDurationMinutes = 30;
                 existingEcho.Description = "Season 5: Dissonant Resonance. Hourly schedule starting at XX:15:00. The Echo War boss portal opens at XX:30:00 and remains open for 30 minutes.";
                 wasMigrated = true;

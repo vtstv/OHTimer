@@ -20,7 +20,7 @@ public static class DefaultEventPresets
             CycleMinutes = 60,
             StartMinute = 15,
             StartSecond = 0,
-            DurationMinutes = 45,
+            DurationMinutes = 30,
             TimeOffsetSeconds = 0,
             ColorHex = "#D946EF",
             IsEnabled = true,
@@ -28,7 +28,7 @@ public static class DefaultEventPresets
             AlertOnEventStart = false,
             EnableExtraAlert = true,
             ExtraAlertMinutes = 15,
-            CountdownToBoss = false,
+            CountdownToBoss = true,
             BossDurationMinutes = 30,
             Description = "Season 5: Dissonant Resonance. Hourly schedule starting at XX:15:00. The Echo War boss portal opens at XX:30:00 and remains open for 30 minutes."
         },
