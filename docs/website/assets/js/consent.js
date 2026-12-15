@@ -42,46 +42,47 @@
   let tracker = null;
   let sent = false;
   let trackerDenied = false;
+  let managedReady = false;
 
   function allowsAnalytics() {
     return !globalPrivacyControl() && (choice === acceptedDnt || (choice === accepted && !doNotTrack()));
   }
 
-  function canSend() {
-    return openedPublicLanding && publicLanding() && allowsAnalytics();
-  }
-
   function syncAnalytics() {
-    if (!allowsAnalytics()) {
-      if (tracker && !trackerDenied) {
-        tracker.setConsent('denied');
+    const eligible = openedPublicLanding && publicLanding();
+    if (tracker) {
+      if (choice === essential && !trackerDenied) {
+        tracker.setManagedConsent({ analytics: false });
         trackerDenied = true;
       }
-      return;
-    }
-    if (!canSend() || sent) return;
-    if (tracker) {
-      tracker.setConsent({ analytics: true, cookies: false });
+      if (!eligible || !allowsAnalytics() || !managedReady || sent) return;
+      if (!tracker.setManagedConsent({ analytics: true, cookies: false, dntExplicit: choice === acceptedDnt })) return;
       trackerDenied = false;
-      if (!canSend()) return;
+      if (!publicLanding() || !allowsAnalytics()) return;
       sent = true;
       tracker.pageview();
       return;
     }
-    if (pending) return;
+    if (!eligible || pending) return;
 
     const script = document.createElement('script');
-    script.src = 'https://vyris.murr.li/vyris.js?v=c-4';
+    script.src = 'https://vyris.murr.li/vyris.js?v=c-7';
+    script.crossOrigin = 'anonymous';
     script.referrerPolicy = 'no-referrer';
     script.async = true;
     script.dataset.site = 'vx_ohtimer';
-    script.dataset.cookieFree = 'true';
     script.dataset.requireConsent = 'strict';
     script.dataset.consentMode = 'analytics';
+    script.dataset.managedEmbed = 'true';
+    script.dataset.preloadConsent = 'true';
     script.dataset.autoTrack = 'false';
-    if (choice === acceptedDnt) script.dataset.dnt = 'false';
-    script.addEventListener('load', () => {
-      tracker = window.Vyris;
+    script.dataset.cleanUrl = 'true';
+    script.dataset.pagePaths = '["/"]';
+    script.addEventListener('load', async () => {
+      const loaded = window.Vyris;
+      if (typeof loaded?.getManagedMode !== 'function' || typeof loaded.setManagedConsent !== 'function') return;
+      try { managedReady = (await loaded.getManagedMode()) !== 'off'; } catch { managedReady = false; }
+      tracker = loaded;
       syncAnalytics();
     }, { once: true });
     script.addEventListener('error', () => {
