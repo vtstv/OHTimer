@@ -20,7 +20,8 @@ const COMPONENTS = [
   { name: 'screenshots', file: 'screenshots.html' },
   { name: 'download', file: 'download.html' },
   { name: 'faq', file: 'faq.html' },
-  { name: 'footer', file: 'footer.html' }
+  { name: 'footer', file: 'footer.html' },
+  { name: 'consent', file: 'consent.html' }
 ];
 
 function build() {

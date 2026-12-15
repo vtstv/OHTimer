@@ -14,6 +14,18 @@
 
   return {
     en: {
+      "consent.title": "Your privacy choices",
+      "consent.body": "The site remembers basic preferences. With your permission, Vyris measures pageviews without analytics cookies.",
+      "consent.blocked": "Your browser requests no tracking. Optional analytics stays off.",
+      "consent.settings": "Settings",
+      "consent.essential": "Essential",
+      "consent.accept": "Accept all",
+      "consent.dialog": "Privacy settings",
+      "consent.required": "Essential storage remembers your language, theme, and privacy choice.",
+      "consent.optional": "Allow optional analytics",
+      "consent.details": "Vyris records pageviews without analytics cookies. It can estimate daily visitors using a site-specific value derived from a shortened IP address and the browser type.",
+      "consent.cancel": "Cancel",
+      "consent.save": "Save settings",
       // Header
       'nav.features': 'Features',
       'nav.screenshots': 'Screenshots',
@@ -183,6 +195,18 @@
     },
 
     de: {
+      "consent.title": "Ihre Datenschutzauswahl",
+      "consent.body": "Die Website speichert Grundeinstellungen. Mit Ihrer Zustimmung misst Vyris Seitenaufrufe ohne Analyse-Cookies.",
+      "consent.blocked": "Ihr Browser bittet darum, nicht verfolgt zu werden. Die optionale Analyse bleibt aus.",
+      "consent.settings": "Einstellungen",
+      "consent.essential": "Nur erforderliche",
+      "consent.accept": "Alle akzeptieren",
+      "consent.dialog": "Datenschutzeinstellungen",
+      "consent.required": "Der erforderliche Speicher merkt sich Sprache, Design und Datenschutzauswahl.",
+      "consent.optional": "Optionale Analyse erlauben",
+      "consent.details": "Vyris erfasst Seitenaufrufe ohne Analyse-Cookies. Zur Schätzung täglicher Besucher kann Vyris einen websitespezifischen Wert aus einer gekürzten IP-Adresse und dem Browsertyp ableiten.",
+      "consent.cancel": "Abbrechen",
+      "consent.save": "Einstellungen speichern",
       // Header
       'nav.features': 'Features',
       'nav.screenshots': 'Screenshots',
@@ -352,6 +376,18 @@
     },
 
     ru: {
+      "consent.title": "Настройки приватности",
+      "consent.body": "Сайт запоминает основные настройки. С вашего согласия Vyris считает просмотры без аналитических cookies.",
+      "consent.blocked": "Ваш браузер просит не отслеживать посещения. Необязательная аналитика отключена.",
+      "consent.settings": "Настройки",
+      "consent.essential": "Только необходимое",
+      "consent.accept": "Принять всё",
+      "consent.dialog": "Настройки приватности",
+      "consent.required": "Необходимое хранилище запоминает язык, тему и ваш выбор приватности.",
+      "consent.optional": "Разрешить необязательную аналитику",
+      "consent.details": "Vyris считает просмотры без аналитических cookies. Для оценки числа посетителей за день Vyris может использовать отдельное для сайта значение на основе сокращённого IP-адреса и типа браузера.",
+      "consent.cancel": "Отмена",
+      "consent.save": "Сохранить настройки",
       // Header
       'nav.features': 'Возможности',
       'nav.screenshots': 'Скриншоты',
