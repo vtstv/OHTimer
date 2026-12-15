@@ -1,11 +1,11 @@
-/* Responsive consent controls modeled after board.murr.li */
+/* Responsive consent controls matched to Once Human Timer Cyber Stardust theme (Dark + Light) */
 .site-consent,
 .site-consent-panel {
-  color: #f5f3ff;
-  background: #181b2d;
-  border: 1px solid #554b70;
+  color: var(--text-primary, #f3f6fa);
+  background: var(--bg-surface, #121824);
+  border: 1px solid var(--border-card, rgba(0, 240, 255, 0.22));
   border-radius: 16px;
-  box-shadow: 0 12px 48px rgba(7, 8, 16, 0.66);
+  box-shadow: var(--shadow-card, 0 12px 48px rgba(7, 10, 15, 0.72));
 }
 
 .site-consent {
@@ -33,13 +33,13 @@
   font-size: 17px;
   font-weight: 750;
   line-height: 1.28;
-  color: #f5f3ff;
+  color: var(--text-primary, #f3f6fa);
 }
 
 .site-consent p,
 .site-consent-panel p {
   margin: 0;
-  color: #c3cae0;
+  color: var(--text-secondary, #94a3b8);
   font-size: 13px;
   line-height: 1.48;
 }
@@ -54,9 +54,9 @@
 .site-consent button,
 .site-consent-panel button {
   font: inherit;
-  color: #f5f0ff;
-  background: #262942;
-  border: 1px solid #61587d;
+  color: var(--text-primary, #f3f6fa);
+  background: var(--bg-secondary, #0d121c);
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.14));
   border-radius: 9px;
   min-height: 44px;
   padding: 8px 11px;
@@ -67,16 +67,49 @@
 
 .site-consent .site-consent-primary,
 .site-consent-panel .site-consent-primary {
-  background: #e2d3ff;
-  color: #241934;
+  background: var(--cyan-primary, #00f0ff);
+  color: #070a0f;
   border-color: transparent;
+}
+
+:root[data-theme="light"] .site-consent .site-consent-primary,
+:root[data-theme="light"] .site-consent-panel .site-consent-primary {
+  background: #0284c7;
+  color: #ffffff;
 }
 
 .site-consent button:focus-visible,
 .site-consent-panel button:focus-visible,
 .site-consent-panel input:focus-visible {
-  outline: 2px solid #dbc1ff;
+  outline: 2px solid var(--cyan-primary, #00f0ff);
   outline-offset: 3px;
+}
+
+.site-consent-footer {
+  display: grid;
+  position: relative;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.12));
+  border-radius: 999px;
+  background: var(--bg-secondary, #0d121c);
+  color: var(--text-secondary, #94a3b8);
+  cursor: pointer;
+  margin-left: 0.35rem;
+}
+
+.site-consent-footer > svg {
+  width: 14px;
+  height: 14px;
+}
+
+.site-consent-footer:hover,
+.site-consent-footer:focus-visible {
+  color: var(--text-primary, #f3f6fa);
+  border-color: var(--border-hover, rgba(0, 240, 255, 0.45));
 }
 
 .site-consent-dialog {
@@ -95,7 +128,7 @@
 }
 
 .site-consent-dialog::backdrop {
-  background: rgba(5, 6, 17, 0.69);
+  background: rgba(5, 8, 16, 0.7);
 }
 
 .site-consent-panel {
@@ -108,76 +141,38 @@
   justify-content: space-between;
   gap: 12px;
   padding: 12px 0;
-  border-bottom: 1px solid #3c3651;
+  border-bottom: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
 }
 
 .site-consent-row strong {
   font-size: 14px;
-  color: #f5f3ff;
+  color: var(--text-primary, #f3f6fa);
 }
 
 .site-consent-tag {
   white-space: nowrap;
-  color: #c6eedf;
-  background: #25403e;
+  color: #bbf7d0;
+  background: var(--emerald-bg, rgba(16, 185, 129, 0.16));
   border-radius: 6px;
   padding: 3px 6px;
   font-size: 11px;
+}
+
+:root[data-theme="light"] .site-consent-tag {
+  color: #065f46;
+  background: #d1fae5;
 }
 
 .site-consent-row input {
   width: 24px;
   height: 24px;
   flex: none;
-  accent-color: #bca2ed;
+  accent-color: var(--cyan-primary, #00f0ff);
   cursor: pointer;
 }
 
 .site-consent-panel .site-consent-actions {
   margin-top: 14px;
-}
-
-.footer-copyright-settings {
-  position: relative;
-  padding-inline-end: 2.25rem;
-}
-
-.site-consent-footer {
-  position: absolute;
-  inset-inline-end: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  display: grid;
-  place-items: center;
-  inline-size: 32px;
-  block-size: 32px;
-  padding: 0;
-  border: 1px solid #3b354c;
-  border-radius: 50%;
-  color: #a997c4;
-  background: #161925;
-  cursor: pointer;
-}
-
-.site-consent-footer:hover,
-.site-consent-footer:focus-visible {
-  color: #f5f0ff;
-  border-color: #b298d8;
-  background: #262942;
-}
-
-.site-consent-footer:focus-visible {
-  outline: 2px solid #dbc1ff;
-  outline-offset: 3px;
-}
-
-.site-consent-footer-label {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 @media (max-width: 680px) {
