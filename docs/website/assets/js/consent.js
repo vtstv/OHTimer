@@ -6,20 +6,23 @@
   const dialog = document.getElementById('site-consent-dialog');
   const optional = document.getElementById('site-consent-analytics');
   const accepted = 'accepted';
+  const acceptedDnt = 'accepted-dnt';
   const essential = 'essential';
   if (!banner || !dialog || !optional) return;
 
   const readChoice = () => {
     try {
       const value = localStorage.getItem(key);
-      return value === accepted || value === essential ? value : null;
+      return value === accepted || value === acceptedDnt || value === essential ? value : null;
     } catch { return null; }
   };
 
-  const privacySignal = () => {
-    const dnt = navigator.doNotTrack || window.doNotTrack;
-    return navigator.globalPrivacyControl === true || dnt === '1' || dnt === 'yes';
-  };
+  const globalPrivacyControl = () => navigator.globalPrivacyControl === true;
+  const doNotTrack = () => [navigator.doNotTrack, navigator.msDoNotTrack, window.doNotTrack]
+    .some(value => value === '1' || value === 'yes');
+  const publicLanding = () => location.origin === 'https://ohtimer.murr.li' &&
+    location.pathname === '/' && !location.search && !location.hash;
+  const openedPublicLanding = publicLanding();
 
   function clearLegacyIdentifiers() {
     try {
@@ -36,31 +39,50 @@
 
   let choice = readChoice();
   let pending = null;
+  let tracker = null;
+  let sent = false;
+  let trackerDenied = false;
+
+  function allowsAnalytics() {
+    return !globalPrivacyControl() && (choice === acceptedDnt || (choice === accepted && !doNotTrack()));
+  }
+
+  function canSend() {
+    return openedPublicLanding && publicLanding() && allowsAnalytics();
+  }
 
   function syncAnalytics() {
-    const permitted = choice === accepted && !privacySignal();
-    if (!permitted) {
-      window.Vyris?.optOut?.();
+    if (!allowsAnalytics()) {
+      if (tracker && !trackerDenied) {
+        tracker.setConsent('denied');
+        trackerDenied = true;
+      }
       return;
     }
-    if (window.Vyris) {
-      window.Vyris.setConsent?.('cookieless');
+    if (!canSend() || sent) return;
+    if (tracker) {
+      tracker.setConsent({ analytics: true, cookies: false });
+      trackerDenied = false;
+      if (!canSend()) return;
+      sent = true;
+      tracker.pageview();
       return;
     }
     if (pending) return;
 
     const script = document.createElement('script');
-    script.src = 'https://vyris.murr.li/vyris.js?v=c-1';
+    script.src = 'https://vyris.murr.li/vyris.js?v=c-4';
+    script.referrerPolicy = 'no-referrer';
     script.async = true;
     script.dataset.site = 'vx_ohtimer';
     script.dataset.cookieFree = 'true';
     script.dataset.requireConsent = 'strict';
-    // Consent is rechecked at load; disable automatic tracking and capture hooks.
+    script.dataset.consentMode = 'analytics';
     script.dataset.autoTrack = 'false';
+    if (choice === acceptedDnt) script.dataset.dnt = 'false';
     script.addEventListener('load', () => {
-      pending = null;
-      if (window.Vyris) syncAnalytics();
-      else script.remove();
+      tracker = window.Vyris;
+      syncAnalytics();
     }, { once: true });
     script.addEventListener('error', () => {
       pending = null;
@@ -71,16 +93,16 @@
   }
 
   function render() {
-    const blocked = privacySignal();
-    banner.hidden = choice !== null;
+    const blocked = globalPrivacyControl();
+    banner.hidden = choice !== null && !(choice === accepted && doNotTrack() && !blocked);
     optional.disabled = blocked;
-    optional.checked = choice === accepted && !blocked;
+    optional.checked = allowsAnalytics();
     document.querySelectorAll('[data-consent-blocked]').forEach(node => { node.hidden = !blocked; });
     banner.querySelector('[data-consent-choice="accepted"]').disabled = blocked;
   }
 
   function save(next) {
-    choice = next === accepted && !privacySignal() ? accepted : essential;
+    choice = next === accepted && !globalPrivacyControl() ? (doNotTrack() ? acceptedDnt : accepted) : essential;
     try {
       localStorage.setItem(key, choice);
       if (localStorage.getItem(key) !== choice) choice = essential;
