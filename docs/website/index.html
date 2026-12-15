@@ -56,7 +56,7 @@
   
   <!-- Styles -->
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/consent.css?v=2">
+  <link rel="stylesheet" href="assets/css/consent.css?v=3">
 
 </head>
 <body>
@@ -917,8 +917,8 @@
         </div>
         <button type="button" class="site-consent-footer" hidden data-vyris-privacy-settings aria-haspopup="dialog">
           <span class="site-consent-footer-label" data-i18n="consent.dialog">Privacy settings</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path d="M4 7h8m4 0h4M4 12h3m4 0h9M4 17h11m4 0h1"/><circle cx="14" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M12 22c4-2 8-5.8 8-10.7V5.5L12 2 4 5.5v5.8C4 16.2 8 20 12 22z"/><path d="m8.7 12.2 2.2 2.2 4.4-4.4"/>
           </svg>
         </button>
       </div>
@@ -929,11 +929,44 @@
     </div>
   </div>
 </footer>
-  <!-- Consent controls are supplied by the centralized Vyris widget. -->
+  <section id="site-consent" class="site-consent" aria-labelledby="site-consent-title" hidden>
+  <div class="site-consent-copy">
+    <h2 id="site-consent-title" data-i18n="consent.title">Your privacy choices</h2>
+    <p data-i18n="consent.body">Essential storage keeps Once Human Event Timer working. Optional analytics helps understand public page views.</p>
+  </div>
+  <div class="site-consent-actions">
+    <button type="button" data-action="settings" data-i18n="consent.settings">Settings</button>
+    <button type="button" data-action="essential" class="site-consent-primary" data-i18n="consent.essential">Essential</button>
+    <button type="button" data-action="accept" class="site-consent-primary" data-i18n="consent.accept">Accept all</button>
+  </div>
+</section>
+
+<dialog id="site-consent-settings" class="site-consent-dialog" aria-labelledby="site-consent-dialog-title">
+  <div class="site-consent-panel">
+    <h2 id="site-consent-dialog-title" data-i18n="consent.dialog">Privacy settings</h2>
+    <div class="site-consent-row">
+      <div>
+        <strong data-i18n="consent.requiredTitle">Essential storage</strong>
+        <p data-i18n="consent.required">Essential storage remembers your language, theme, and privacy choice.</p>
+      </div>
+      <span class="site-consent-tag" data-i18n="consent.always">Always active</span>
+    </div>
+    <div class="site-consent-row">
+      <label for="site-consent-analytics">
+        <strong data-i18n="consent.optional">Allow analytics</strong>
+      </label>
+      <input id="site-consent-analytics" type="checkbox">
+    </div>
+    <div class="site-consent-actions">
+      <button type="button" data-action="cancel" data-i18n="consent.cancel">Cancel</button>
+      <button type="button" data-action="save" class="site-consent-primary" data-i18n="consent.save">Save choices</button>
+    </div>
+  </div>
+</dialog>
 
   <!-- Scripts -->
   <script src="assets/js/translations.js"></script>
   <script src="assets/js/main.js"></script>
-  <script src="assets/js/consent.js?v=5"></script>
+  <script src="assets/js/consent.js?v=6"></script>
 </body>
 </html>

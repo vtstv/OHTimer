@@ -1,1 +1,34 @@
-<!-- Consent controls are supplied by the centralized Vyris widget. -->
+<section id="site-consent" class="site-consent" aria-labelledby="site-consent-title" hidden>
+  <div class="site-consent-copy">
+    <h2 id="site-consent-title" data-i18n="consent.title">Your privacy choices</h2>
+    <p data-i18n="consent.body">Essential storage keeps Once Human Event Timer working. Optional analytics helps understand public page views.</p>
+  </div>
+  <div class="site-consent-actions">
+    <button type="button" data-action="settings" data-i18n="consent.settings">Settings</button>
+    <button type="button" data-action="essential" class="site-consent-primary" data-i18n="consent.essential">Essential</button>
+    <button type="button" data-action="accept" class="site-consent-primary" data-i18n="consent.accept">Accept all</button>
+  </div>
+</section>
+
+<dialog id="site-consent-settings" class="site-consent-dialog" aria-labelledby="site-consent-dialog-title">
+  <div class="site-consent-panel">
+    <h2 id="site-consent-dialog-title" data-i18n="consent.dialog">Privacy settings</h2>
+    <div class="site-consent-row">
+      <div>
+        <strong data-i18n="consent.requiredTitle">Essential storage</strong>
+        <p data-i18n="consent.required">Essential storage remembers your language, theme, and privacy choice.</p>
+      </div>
+      <span class="site-consent-tag" data-i18n="consent.always">Always active</span>
+    </div>
+    <div class="site-consent-row">
+      <label for="site-consent-analytics">
+        <strong data-i18n="consent.optional">Allow analytics</strong>
+      </label>
+      <input id="site-consent-analytics" type="checkbox">
+    </div>
+    <div class="site-consent-actions">
+      <button type="button" data-action="cancel" data-i18n="consent.cancel">Cancel</button>
+      <button type="button" data-action="save" class="site-consent-primary" data-i18n="consent.save">Save choices</button>
+    </div>
+  </div>
+</dialog>
