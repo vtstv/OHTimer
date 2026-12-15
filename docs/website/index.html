@@ -56,7 +56,7 @@
   
   <!-- Styles -->
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/consent.css">
+  <link rel="stylesheet" href="assets/css/consent.css?v=2">
 
 </head>
 <body>
@@ -911,10 +911,17 @@
     </div>
 
     <div class="footer-bottom">
-      <div class="footer-copyright" data-i18n="footer.copyright">
+      <div class="footer-copyright-settings">
+        <div class="footer-copyright" data-i18n="footer.copyright">
         &copy; 2026 <a href="https://github.com/vtstv" target="_blank" rel="noopener noreferrer">Murr</a>. Released under the <a href="https://github.com/vtstv/OHTimer/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>.
+        </div>
+        <button type="button" class="site-consent-footer" data-consent-open aria-haspopup="dialog">
+          <span class="site-consent-footer-label" data-i18n="consent.dialog">Privacy settings</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M4 7h8m4 0h4M4 12h3m4 0h9M4 17h11m4 0h1"/><circle cx="14" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/>
+          </svg>
+        </button>
       </div>
-      <button type="button" class="btn btn-secondary btn-sm site-consent-footer" data-consent-open data-i18n="consent.dialog">Privacy settings</button>
       <a href="#" class="back-to-top-btn" aria-label="Back to top">
         <span data-i18n="footer.backToTop">Back to top</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"></polyline></svg>

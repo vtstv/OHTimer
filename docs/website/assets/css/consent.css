@@ -41,7 +41,33 @@
 .site-consent-dialog h2 { margin: 0 0 .45rem; }
 .site-consent-dialog .site-consent-actions { margin-top: .9rem; justify-content: flex-end; }
 .site-consent-checkbox { display: flex; gap: .5rem; align-items: center; margin: .7rem 0 .35rem; }
-.site-consent-footer { padding: .5rem .75rem; }
+.footer-copyright-settings { position: relative; padding-inline-end: 2rem; }
+.site-consent-footer {
+  position: absolute;
+  inset-inline-end: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  inline-size: 30px;
+  block-size: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: .375rem;
+  color: var(--text-secondary);
+  background: transparent;
+  cursor: pointer;
+}
+.site-consent-footer:hover, .site-consent-footer:focus-visible { color: var(--cyan-primary); }
+.site-consent-footer:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.site-consent-footer-label {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 @media (max-width: 36rem) {
   .site-consent, .site-consent-dialog {
     right: 50%;
