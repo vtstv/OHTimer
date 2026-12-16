@@ -125,6 +125,14 @@
         el.innerHTML = dict[key];
       }
     });
+
+    // Apply localized tooltips to [data-i18n-title] elements
+    document.querySelectorAll('[data-i18n-title]').forEach(el => {
+      const key = el.getAttribute('data-i18n-title');
+      if (dict[key]) {
+        el.setAttribute('title', dict[key]);
+      }
+    });
   }
 
   // Initialize Language

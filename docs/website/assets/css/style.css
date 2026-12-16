@@ -1905,6 +1905,13 @@ code {
   color: var(--text-muted);
 }
 
+.footer-copyright-settings {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 .footer-copyright a {
   color: var(--text-secondary);
   font-weight: 600;
