@@ -25,10 +25,6 @@
     }
   }
 
-  function hasGpc() {
-    return navigator.globalPrivacyControl === true;
-  }
-
   let pendingExplicit = false;
 
   if (eligible()) {
@@ -37,7 +33,7 @@
       const current = readChoice();
       if (current === 'essential') return { analytics: false, cookies: false, replay: false };
       const version = window.Vyris?.getConsentPolicy?.()?.version;
-      if (current !== 'analytics' || hasGpc() || !version) return undefined;
+      if (current !== 'analytics' || !version) return undefined;
       return { analytics: true, cookies: false, replay: false, version: readVersion() ?? undefined };
     };
     const widget = document.createElement('script');
