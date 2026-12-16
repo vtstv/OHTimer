@@ -1906,10 +1906,10 @@ code {
 }
 
 .footer-copyright-settings {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
+  flex-wrap: nowrap;
+  gap: 8px;
 }
 
 .footer-copyright a {

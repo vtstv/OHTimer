@@ -85,6 +85,13 @@
   outline-offset: 3px;
 }
 
+.footer-copyright-settings {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+
 .site-consent-footer {
   display: inline-grid;
   position: relative;
